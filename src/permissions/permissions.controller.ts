@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Param, Body, Put, Delete, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Get, Post, Param, Body, Patch, Delete, ParseUUIDPipe } from '@nestjs/common';
 import { PermissionsService } from './permissions.service.js';
 import { CreatePermissionDto } from './dto/create-permission.js';
 import { UpdatePermissionDto } from './dto/update-permission.js';
@@ -26,7 +26,7 @@ export class PermissionsController {
     }
 
     //update permission berdasarkan id
-    @Put(':id')
+    @Patch(':id')
     updatePermission(
         @Param('id', ParseUUIDPipe) id: string,
         @Body() permission: UpdatePermissionDto,

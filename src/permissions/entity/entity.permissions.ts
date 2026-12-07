@@ -1,7 +1,8 @@
 import {
     Entity, PrimaryGeneratedColumn, Column, OneToMany,
     CreateDateColumn, UpdateDateColumn, DeleteDateColumn
-}from 'typeorm';
+} from 'typeorm';
+import type { Relation } from 'typeorm';
 import { RolePermission } from './role-permissions.entity.js';
 
 
@@ -10,8 +11,21 @@ export class Permission {
     @PrimaryGeneratedColumn('uuid')
     id: string;
 
-    @Column({ type: "varchar", length: 100, unique: true })
-    name: string;
+    // aksi yang diizinkan: create, read, update, delete, manage
+    @Column({ type: 'varchar', length: 50 })
+    action: string;
+
+    // resource yang diakses: Product, Order, User, dst.
+    @Column({ type: 'varchar', length: 100 })
+    subject: string;
+
+    // kondisi tambahan untuk ABAC, contoh: { "authorId": "$user.id" }
+    @Column({ type: 'jsonb', nullable: true })
+    conditions: Record<string, any> | null;
+
+    // menandai aturan penolakan (cannot)
+    @Column({ type: 'boolean', default: false })
+    inverted: boolean;
 
     @Column({ type: "varchar", length: 255, nullable: true })
     description: string;
@@ -29,8 +43,8 @@ export class Permission {
     deletedAt: Date | null;
 
     @OneToMany(
-    () => RolePermission,
-    (rolePermission) => rolePermission.permission,
-)
-rolePermissions: RolePermission[];
+        () => RolePermission,
+        (rolePermission) => rolePermission.permission,
+    )
+    rolePermissions: Relation<RolePermission[]>;
 }
