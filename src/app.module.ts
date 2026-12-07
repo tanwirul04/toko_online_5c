@@ -14,7 +14,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
 import { RolesModule } from './roles/roles.module.js';
 import { PermissionsModule } from './permissions/permissions.module.js';
-import { UserRoleModule } from './user-role/user-role.module.js';
+
 
 @Module({
   imports: [
@@ -56,7 +56,7 @@ import { UserRoleModule } from './user-role/user-role.module.js';
     UsersModule,
     RolesModule,
     PermissionsModule,
-    UserRoleModule,
+   
   ],
   controllers: [AppController],
   providers: [AppService],
