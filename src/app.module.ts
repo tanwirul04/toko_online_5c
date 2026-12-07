@@ -11,6 +11,10 @@ import { OrdersModule } from './orders/orders.module.js';
 import { OrderItemsModule } from './order-items/order-items.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { UsersModule } from './users/users.module.js';
+import { RolesModule } from './roles/roles.module.js';
+import { PermissionsModule } from './permissions/permissions.module.js';
+import { UserRoleModule } from './user-role/user-role.module.js';
 
 @Module({
   imports: [
@@ -36,7 +40,9 @@ import { AuthModule } from './auth/auth.module.js';
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_DATABASE'),
         autoLoadEntities: true,
-        synchronize: configService.get('NODE_ENV') === 'development',
+        // matikan synchronize
+        sybchronize: false,
+        // synchronize: configService.get('NODE_ENV') === 'development',
       }),
       inject: [ConfigService],
     }),
@@ -47,6 +53,10 @@ import { AuthModule } from './auth/auth.module.js';
     OrderItemsModule,
     PaymentsModule,
     AuthModule,
+    UsersModule,
+    RolesModule,
+    PermissionsModule,
+    UserRoleModule,
   ],
   controllers: [AppController],
   providers: [AppService],
