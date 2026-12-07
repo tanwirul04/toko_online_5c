@@ -1,7 +1,8 @@
-import { Controller, Get, Post, Param, Body, Put, Delete, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Get, Post, Param, Body, Patch, Delete, ParseUUIDPipe } from '@nestjs/common';
 import { RolesService } from './roles.service.js';
 import { CreateRoleDto } from './dto/create-role.js';
 import { UpdateRoleDto } from './dto/update-role.js';
+import { AssignPermissionDto } from './dto/assign-permission.js';
 
 @Controller('roles')
 export class RolesController {
@@ -26,7 +27,7 @@ export class RolesController {
     }
 
     //update role berdasarkan id
-    @Put(':id')
+    @Patch(':id')
     updateRole(
         @Param('id', ParseUUIDPipe) id: string,
         @Body() role: UpdateRoleDto,
@@ -38,5 +39,29 @@ export class RolesController {
     @Delete(':id')
     deleteRole(@Param('id', ParseUUIDPipe) id: string) {
         return this.roleService.delete(id);
+    }
+
+    //menampilkan semua permission milik role
+    @Get(':id/permissions')
+    getRolePermissions(@Param('id', ParseUUIDPipe) id: string) {
+        return this.roleService.findPermissions(id);
+    }
+
+    //menambahkan permission ke role
+    @Post(':id/permissions')
+    assignPermission(
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: AssignPermissionDto,
+    ) {
+        return this.roleService.assignPermission(id, body.permissionId);
+    }
+
+    //menghapus permission dari role
+    @Delete(':id/permissions/:permissionId')
+    removePermission(
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('permissionId', ParseUUIDPipe) permissionId: string,
+    ) {
+        return this.roleService.removePermission(id, permissionId);
     }
 }

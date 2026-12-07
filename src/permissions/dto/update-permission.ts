@@ -1,11 +1,23 @@
-import { IsBoolean, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsBoolean, IsIn, IsObject, IsOptional, IsString, MaxLength } from 'class-validator';
+import { PERMISSION_ACTIONS, PERMISSION_SUBJECTS } from '../permission.constants.js';
 
-// semua field opsional, kirim hanya field yang ingin diubah
+// semua field opsional: kirim hanya field yang ingin diubah
 export class UpdatePermissionDto {
     @IsOptional()
-    @IsString({ message: 'Nama permission harus berupa teks' })
-    @MaxLength(100, { message: 'Nama permission maksimal 100 karakter' })
-    readonly name?: string;
+    @IsIn(PERMISSION_ACTIONS, { message: `action harus salah satu dari: ${PERMISSION_ACTIONS.join(', ')}` })
+    readonly action?: string;
+
+    @IsOptional()
+    @IsIn(PERMISSION_SUBJECTS, { message: `subject harus salah satu dari: ${PERMISSION_SUBJECTS.join(', ')}` })
+    readonly subject?: string;
+
+    @IsOptional()
+    @IsObject({ message: 'conditions harus berupa objek' })
+    readonly conditions?: Record<string, any>;
+
+    @IsOptional()
+    @IsBoolean({ message: 'inverted harus berupa true atau false' })
+    readonly inverted?: boolean;
 
     @IsOptional()
     @IsString({ message: 'Deskripsi permission harus berupa teks' })

@@ -1,10 +1,23 @@
-import { IsBoolean, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsBoolean, IsIn, IsNotEmpty, IsObject, IsOptional, IsString, MaxLength } from 'class-validator';
+import { PERMISSION_ACTIONS, PERMISSION_SUBJECTS } from '../permission.constants.js';
 
 export class CreatePermissionDto {
-    @IsNotEmpty({ message: 'Nama permission harus diisi' })
-    @IsString({ message: 'Nama permission harus berupa teks' })
-    @MaxLength(100, { message: 'Nama permission maksimal 100 karakter' })
-    readonly name: string;
+    @IsNotEmpty({ message: 'action harus diisi' })
+    @IsIn(PERMISSION_ACTIONS, { message: `action harus salah satu dari: ${PERMISSION_ACTIONS.join(', ')}` })
+    readonly action: string;
+
+    @IsNotEmpty({ message: 'subject harus diisi' })
+    @IsIn(PERMISSION_SUBJECTS, { message: `subject harus salah satu dari: ${PERMISSION_SUBJECTS.join(', ')}` })
+    readonly subject: string;
+
+    // contoh: { "authorId": "$user.id" }
+    @IsOptional()
+    @IsObject({ message: 'conditions harus berupa objek' })
+    readonly conditions?: Record<string, any>;
+
+    @IsOptional()
+    @IsBoolean({ message: 'inverted harus berupa true atau false' })
+    readonly inverted?: boolean;
 
     @IsOptional()
     @IsString({ message: 'Deskripsi permission harus berupa teks' })
